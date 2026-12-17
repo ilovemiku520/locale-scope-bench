@@ -217,11 +217,11 @@ def decompose(ids):
     return dict(paired=len(parts), observed=observed, fixed=fixed, residual=residual)
 
 
-def mapping_values(ids):
+def mapping_values(ids, keys=HELD):
     # Post-hoc standardization. Across the four voices, any one of four
     # crossed-origin rows can be the minority item. Do not re-query the model.
     items = []
-    for k in HELD:
+    for k in keys:
         _, countries, voices = PANELS[BASE[k]["panel"]]
         t = voices.index(BASE[k]["target"])
         for arm, sgn in (("original", 1), ("removed", -1)):
@@ -235,10 +235,10 @@ def mapping_values(ids):
         for o, v, sgn, t in items:
             i = (v + int(o == mapping[v])) % 4
             value += sgn * (int(i == t) - int((i + 2) % 4 == t))
-        return value / (2 * len(HELD))
+        return value / (2 * len(keys))
 
     values = [effect(m) for m in itertools.product(range(4), repeat=4)]
-    assert abs(values[-1] - decompose(ids)["fixed"]) < 1e-8
+    assert abs(values[-1] - mean(decomposition_rows(ids)[k][1] for k in keys)) < 1e-8
     return values
 
 
@@ -321,10 +321,10 @@ def overlap_row(a, b, c, d):
     )
 
 
-def repeat_analysis(strict):
+def repeat_analysis(strict, labels=MODELS):
     results = {}
     all_rows = {}
-    for m in MODELS:
+    for m in labels:
         first = strict[m]
         second = strict[m + "-repeat"]
         rows = {}
@@ -350,7 +350,7 @@ def repeat_analysis(strict):
             }
     result = {"labels": results}
     if all(len(rows) == len(FOCUS) for rows in all_rows.values()):
-        cols = results[MODELS[0]]["turnover"]
+        cols = results[labels[0]]["turnover"]
         result["pooled"] = {
             col: bootstrap({k: mean(rows[k][col] for rows in all_rows.values()) for k in FOCUS})
             for col in cols
@@ -367,6 +367,68 @@ def language_comparison(ids):
     return dict(prompt_language=describe(vals), inserted_language=delta_group(ids, keys))
 
 
+def matched_layout(hosted, raw):
+    """Strict common cases, all-case bounds and a separately decoded stress check."""
+    parts = {m: decomposition_rows(ids) for m, ids in hosted.items()}
+    keys = [k for k in HELD if all(k in v for v in parts.values())]
+    missing = [k for k in HELD if k not in keys]
+    result = dict(keys=keys, omitted=missing, models={})
+    full = []
+    recovered = []
+    fixes = []
+    for m, ids in hosted.items():
+        full.append({l: delta_group(ids, HELD, l, 0)["bounds"] for l in ["aligned", "shifted"]})
+        repaired = dict(ids)
+        for key, t in TASKS.items():
+            if (
+                t["layout"] not in ["aligned", "shifted", "crossed"]
+                or t["source"] not in HELD
+                or ids[key] is not None
+            ):
+                continue
+            tokens = raw[m][key].split()
+            if len(tokens) == 6:
+                normalized = " ".join(tokens[:3]) + "\n" + " ".join(tokens[3:])
+                picks = parse(normalized, t["items"], True)
+                if picks:
+                    repaired[key] = picks
+                    fixes.append(dict(model=m, id=key, ids=picks))
+        recovered.append(decompose(repaired))
+        if not keys:
+            continue
+        row = {
+            l: delta_group(ids, keys, l, 0)["delta"] for l in ["crossed", "aligned", "shifted"]
+        }
+        row.update(
+            {
+                col: mean(parts[m][k][i] for k in keys)
+                for i, col in enumerate(["observed", "fixed", "residual"])
+            }
+        )
+        result["models"][m] = row
+    result["bounds"] = [mean(r["aligned"][i] - r["shifted"][1 - i] for r in full) for i in [0, 1]]
+    result["decoded"] = fixes
+    if all(r["paired"] == len(HELD) for r in recovered):
+        result["sensitivity"] = {
+            x: mean(r[x] for r in recovered) for x in ("observed", "fixed", "residual")
+        }
+    if keys:
+        pooled = {}
+        for layout in ["crossed", "aligned", "shifted"]:
+            vals = {
+                k: mean(a - b for a, b in (pair(ids, k, layout, 0) for ids in hosted.values()))
+                for k in keys
+            }
+            pooled[layout] = bootstrap(vals)
+        for i, col in enumerate(["observed", "fixed", "residual"]):
+            pooled[col] = bootstrap({k: mean(p[k][i] for p in parts.values()) for k in keys})
+        result["pooled"] = pooled
+        curves = [mapping_values(ids, keys) for ids in hosted.values()]
+        vals = [mean(row) for row in zip(*curves)]
+        result["mapping_range"] = dict(minimum=min(vals), mean=mean(vals), maximum=max(vals))
+    return result
+
+
 def full(data):
     strict = {m: read_ids(ans) for m, ans in data.items()}
     out = {"models": {m: summary(ids) for m, ids in strict.items()}}
@@ -379,6 +441,7 @@ def full(data):
         out["rows_sensitivity"] = extra
     if all(m in strict and len(strict[m]) == len(TASKS) for m in MODELS):
         out["four_labels"] = aggregate({m: strict[m] for m in MODELS})
+        out["matched_layout"] = matched_layout({m: strict[m] for m in MODELS}, data)
         if all(
             m + "-repeat" in strict
             and all(

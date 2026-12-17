@@ -46,3 +46,16 @@ class TranslationTests(TestCase):
                 a = l.analyze(rows, base, {m + "-repeat": x for m, x in base.items()})
                 self.assertEqual(a["first"]["pooled"]["switch"], int(mode == "switch"))
                 self.assertEqual(a["first"], a["second"])
+
+    def test_additional_stages(self):
+        from .run import schedule
+
+        base = dict(schedule())
+        reps = dict(schedule("repeat"))
+        tr = dict(schedule("translate"))
+        self.assertEqual(len(base), 142)
+        self.assertEqual(len(reps), 56)
+        self.assertEqual(len(tr), 28)
+        self.assertFalse(set(tr) & set(base))
+        self.assertTrue(all(base[k][1:] == v[1:] for k, v in reps.items()))
+        self.assertTrue(all(tr[t["id"]][1].decode() == t["prompt"] for t in l.jobs()))

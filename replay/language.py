@@ -70,9 +70,9 @@ def ordered():
     return batch
 
 
-def analyze(rows, first, again):
+def analyze(rows, first, again, labels=MODELS):
     cases = {t["id"]: t for t in jobs()}
-    choices = {m: {} for m in MODELS}
+    choices = {m: {} for m in labels}
     for r in rows:
         m, k = r["model"], r["id"]
         t = cases[k]
@@ -84,7 +84,7 @@ def analyze(rows, first, again):
     result = {}
     for label, ref in [("first", first), ("second", again)]:
         vectors = {}
-        for m in MODELS:
+        for m in labels:
             base = s.read_ids(ref[m if label == "first" else m + "-repeat"])
             vals = {}
             for k, t in cases.items():
@@ -125,7 +125,7 @@ def analyze(rows, first, again):
         }
         if all(len(v) == len(s.FOCUS) for v in vectors.values()):
             pooled = {
-                k: {z: mean(v[k][z] for v in vectors.values()) for z in vectors[MODELS[0]][k]}
+                k: {z: mean(v[k][z] for v in vectors.values()) for z in vectors[labels[0]][k]}
                 for k in s.FOCUS
             }
             res["pooled"] = {

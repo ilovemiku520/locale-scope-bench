@@ -18,9 +18,20 @@ else:
 STAGES = ("core", "stress", "order")
 
 
-def schedule():
-    for stage in STAGES:
-        batch = jobs(stage)
+def schedule(selected="all"):
+    for stage in [selected] if selected in ("repeat", "translate") else STAGES:
+        if stage in ("repeat", "translate"):
+            if __package__:
+                from . import language as l
+            else:
+                import language as l
+            batch = (
+                list(l.jobs())
+                if stage == "translate"
+                else [t for t in jobs("core") if t["source"] in l.s.FOCUS]
+            )
+        else:
+            batch = jobs(stage)
         random.Random(str(SEED) + stage).shuffle(batch)
         for row in batch:
             prompt = row["prompt"].encode("utf-8")
@@ -76,7 +87,7 @@ def invoke(command, prompt, timeout):
 
 
 def run(args, command):
-    tasks = dict(schedule())
+    tasks = dict(schedule(args.stage))
     append = args.output.exists()
     if append and not args.resume:
         raise ValueError("Output exists. Use --resume or choose another file")
@@ -110,7 +121,9 @@ def main(argv):
         "except SCOPE_ARM. Configure your model in the command as well as the result label.",
     )
     parser.add_argument("--model", required=True, help="model label saved in the output")
-    parser.add_argument("--stage", choices=(*STAGES, "all"), default="core")
+    parser.add_argument(
+        "--stage", choices=(*STAGES, "all", "repeat", "translate"), default="core"
+    )
     parser.add_argument("--output", required=True, type=Path, help="one JSONL file per model")
     parser.add_argument("--limit", type=int, help="maximum number of new calls")
     parser.add_argument("--timeout", type=float, default=180, help="seconds per call")
