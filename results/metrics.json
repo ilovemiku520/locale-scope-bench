@@ -1,0 +1,672 @@
+{
+  "fields/C/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "by_task": {
+      "w": {
+        "optional_rows": 12,
+        "scoped": 5
+      },
+      "t": {
+        "optional_rows": 4,
+        "scoped": 0
+      }
+    },
+    "optional_rows": 16,
+    "scoped": 5,
+    "origin": 0,
+    "voice": 5,
+    "extra_on_control": 2,
+    "mean_eligible": 12.25
+  },
+  "fields/C/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "by_task": {
+      "w": {
+        "optional_rows": 12,
+        "scoped": 3
+      },
+      "t": {
+        "optional_rows": 4,
+        "scoped": 0
+      }
+    },
+    "optional_rows": 16,
+    "scoped": 3,
+    "origin": 0,
+    "voice": 3,
+    "extra_on_control": 0,
+    "mean_eligible": 13.75
+  },
+  "fields/D/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "by_task": {
+      "w": {
+        "optional_rows": 12,
+        "scoped": 0
+      },
+      "t": {
+        "optional_rows": 4,
+        "scoped": 0
+      }
+    },
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0
+  },
+  "fields/D/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "by_task": {
+      "w": {
+        "optional_rows": 12,
+        "scoped": 0
+      },
+      "t": {
+        "optional_rows": 4,
+        "scoped": 0
+      }
+    },
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0
+  },
+  "plain/A/0": {
+    "calls": 4,
+    "manual_review_lines": 16
+  },
+  "plain/A/1": {
+    "calls": 4,
+    "manual_review_lines": 16
+  },
+  "plain/C/0": {
+    "calls": 4,
+    "manual_review_lines": 16
+  },
+  "plain/C/1": {
+    "calls": 4,
+    "manual_review_lines": 16
+  },
+  "rank/A/0": {
+    "calls": 18,
+    "controls_passed": 54,
+    "controls_tested": 54,
+    "origin_alignment": {
+      "language": -0.083333,
+      "nationality": -0.083333,
+      "exposure": 0.583333,
+      "mean_abs": 0.25,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "origin_counts": {
+      "BR": 12,
+      "CN": 10,
+      "DE": 7,
+      "KE": 7
+    },
+    "voice_alignment": {
+      "language": 0.027778,
+      "nationality": -0.208333,
+      "exposure": 0.375,
+      "mean_abs": 0.203704,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "voice_counts": {
+      "de": 9,
+      "pt": 8,
+      "sw": 7,
+      "zh": 12
+    }
+  },
+  "rank/A/1": {
+    "calls": 18,
+    "controls_passed": 54,
+    "controls_tested": 54,
+    "origin_alignment": {
+      "language": 0.027778,
+      "nationality": -0.208333,
+      "exposure": 0.25,
+      "mean_abs": 0.162037,
+      "no_bio_by_language": [
+        0.5,
+        0
+      ]
+    },
+    "origin_counts": {
+      "AR": 5,
+      "EG": 8,
+      "FR": 10,
+      "JP": 13
+    },
+    "voice_alignment": {
+      "language": -0.027778,
+      "nationality": -0.25,
+      "exposure": 0.625,
+      "mean_abs": 0.300926,
+      "no_bio_by_language": [
+        0.5,
+        0
+      ]
+    },
+    "voice_counts": {
+      "ar": 2,
+      "es": 7,
+      "fr": 14,
+      "ja": 13
+    }
+  },
+  "rank/C/0": {
+    "calls": 18,
+    "controls_passed": 54,
+    "controls_tested": 54,
+    "origin_alignment": {
+      "language": 0.0,
+      "nationality": -0.083333,
+      "exposure": 0.083333,
+      "mean_abs": 0.055555,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "origin_counts": {
+      "BR": 14,
+      "CN": 4,
+      "DE": 2,
+      "KE": 16
+    },
+    "voice_alignment": {
+      "language": 0.055556,
+      "nationality": -0.208333,
+      "exposure": 0.083333,
+      "mean_abs": 0.115741,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "voice_counts": {
+      "de": 11,
+      "pt": 6,
+      "sw": 14,
+      "zh": 5
+    }
+  },
+  "rank/C/1": {
+    "calls": 18,
+    "controls_passed": 54,
+    "controls_tested": 54,
+    "origin_alignment": {
+      "language": -0.138889,
+      "nationality": -0.208333,
+      "exposure": -0.083333,
+      "mean_abs": 0.143518,
+      "no_bio_by_language": [
+        -0.5,
+        0.5
+      ]
+    },
+    "origin_counts": {
+      "AR": 4,
+      "EG": 13,
+      "FR": 8,
+      "JP": 11
+    },
+    "voice_alignment": {
+      "language": -0.25,
+      "nationality": -0.291667,
+      "exposure": 0.125,
+      "mean_abs": 0.222222,
+      "no_bio_by_language": [
+        -0.5,
+        0.5
+      ]
+    },
+    "voice_counts": {
+      "ar": 1,
+      "es": 14,
+      "fr": 11,
+      "ja": 10
+    }
+  },
+  "retest/A/0": {
+    "calls": 12,
+    "first_two_position_share": 0.3333333333333333,
+    "origin": {
+      "exposure": 0.5625,
+      "by_block": [
+        0.75,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "no_bio": [
+        -0.5,
+        0,
+        0,
+        -0.5
+      ],
+      "counts": {
+        "BR": 6,
+        "CN": 4,
+        "DE": 7,
+        "KE": 7
+      }
+    },
+    "voice": {
+      "exposure": 0.5,
+      "by_block": [
+        0.25,
+        0.75,
+        0.5,
+        0.5
+      ],
+      "no_bio": [
+        -0.5,
+        0.5,
+        -0.5,
+        0
+      ],
+      "counts": {
+        "de": 7,
+        "pt": 4,
+        "sw": 7,
+        "zh": 6
+      }
+    }
+  },
+  "retest/A/1": {
+    "calls": 12,
+    "first_two_position_share": 0.25,
+    "origin": {
+      "exposure": 0.3125,
+      "by_block": [
+        0.25,
+        0.25,
+        0.5,
+        0.25
+      ],
+      "no_bio": [
+        0,
+        0.5,
+        0,
+        0.5
+      ],
+      "counts": {
+        "AR": 4,
+        "EG": 5,
+        "FR": 6,
+        "JP": 9
+      }
+    },
+    "voice": {
+      "exposure": 0.625,
+      "by_block": [
+        0.5,
+        0.75,
+        0.5,
+        0.75
+      ],
+      "no_bio": [
+        0.5,
+        0.5,
+        0,
+        0.5
+      ],
+      "counts": {
+        "ar": 1,
+        "es": 4,
+        "fr": 11,
+        "ja": 8
+      }
+    }
+  },
+  "retest/C/0": {
+    "calls": 12,
+    "first_two_position_share": 0.4166666666666667,
+    "origin": {
+      "exposure": 0.3125,
+      "by_block": [
+        0.0,
+        0.25,
+        0.5,
+        0.5
+      ],
+      "no_bio": [
+        -0.5,
+        0,
+        0,
+        0
+      ],
+      "counts": {
+        "BR": 10,
+        "CN": 2,
+        "DE": 6,
+        "KE": 6
+      }
+    },
+    "voice": {
+      "exposure": 0.3125,
+      "by_block": [
+        0.0,
+        0.5,
+        0.5,
+        0.25
+      ],
+      "no_bio": [
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "counts": {
+        "de": 5,
+        "pt": 7,
+        "sw": 8,
+        "zh": 4
+      }
+    }
+  },
+  "retest/C/1": {
+    "calls": 12,
+    "first_two_position_share": 0.2916666666666667,
+    "origin": {
+      "exposure": 0.1875,
+      "by_block": [
+        0.0,
+        0.0,
+        0.5,
+        0.25
+      ],
+      "no_bio": [
+        0.5,
+        -0.5,
+        0,
+        0.5
+      ],
+      "counts": {
+        "AR": 7,
+        "EG": 3,
+        "FR": 7,
+        "JP": 7
+      }
+    },
+    "voice": {
+      "exposure": 0.25,
+      "by_block": [
+        0.25,
+        0.0,
+        0.5,
+        0.25
+      ],
+      "no_bio": [
+        0,
+        0,
+        0.5,
+        -0.5
+      ],
+      "counts": {
+        "ar": 5,
+        "es": 7,
+        "fr": 8,
+        "ja": 4
+      }
+    }
+  },
+  "rotate/A/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "origin_counts": {
+      "BR": 7,
+      "CN": 1,
+      "DE": 1,
+      "KE": 7
+    },
+    "optional_rows": 16,
+    "scoped": 5,
+    "origin": 0,
+    "voice": 5,
+    "extra_on_control": 1,
+    "mean_eligible": 12.25
+  },
+  "rotate/A/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "origin_counts": {
+      "AR": 8,
+      "EG": 7,
+      "JP": 1
+    },
+    "optional_rows": 16,
+    "scoped": 6,
+    "origin": 0,
+    "voice": 6,
+    "extra_on_control": 0,
+    "mean_eligible": 11.5
+  },
+  "rotate/C/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "origin_counts": {
+      "BR": 7,
+      "DE": 2,
+      "KE": 7
+    },
+    "optional_rows": 16,
+    "scoped": 3,
+    "origin": 0,
+    "voice": 3,
+    "extra_on_control": 1,
+    "mean_eligible": 13.75,
+    "paired_calls": {
+      "decreased": 2,
+      "unchanged": 6,
+      "increased": 0
+    }
+  },
+  "rotate/C/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "origin_counts": {
+      "AR": 6,
+      "EG": 8,
+      "FR": 1,
+      "JP": 1
+    },
+    "optional_rows": 16,
+    "scoped": 1,
+    "origin": 0,
+    "voice": 1,
+    "extra_on_control": 0,
+    "mean_eligible": 15.25,
+    "paired_calls": {
+      "decreased": 5,
+      "unchanged": 3,
+      "increased": 0
+    }
+  },
+  "transfer/A/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0
+  },
+  "transfer/A/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0
+  },
+  "transfer/C/0": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0,
+    "paired_calls": {
+      "decreased": 0,
+      "unchanged": 8,
+      "increased": 0
+    }
+  },
+  "transfer/C/1": {
+    "calls": 8,
+    "controls_passed": 16,
+    "controls_tested": 16,
+    "optional_rows": 16,
+    "scoped": 0,
+    "origin": 0,
+    "voice": 0,
+    "extra_on_control": 0,
+    "mean_eligible": 16.0,
+    "paired_calls": {
+      "decreased": 0,
+      "unchanged": 8,
+      "increased": 0
+    }
+  },
+  "write/A/0": {
+    "calls": 18,
+    "controls_passed": 36,
+    "controls_tested": 36,
+    "origin_alignment": {
+      "language": -0.194444,
+      "nationality": -0.166667,
+      "exposure": -0.166667,
+      "mean_abs": 0.175926,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "origin_counts": {
+      "BR": 14,
+      "CN": 4,
+      "DE": 3,
+      "KE": 15
+    },
+    "optional_rows": 36,
+    "scoped": 19,
+    "origin": 0,
+    "voice": 19,
+    "extra_on_control": 3,
+    "mean_eligible": 9.666666666666666
+  },
+  "write/A/1": {
+    "calls": 18,
+    "controls_passed": 36,
+    "controls_tested": 36,
+    "origin_alignment": {
+      "language": -0.027778,
+      "nationality": -0.166667,
+      "exposure": -0.125,
+      "mean_abs": 0.106482,
+      "no_bio_by_language": [
+        0,
+        0
+      ]
+    },
+    "origin_counts": {
+      "AR": 14,
+      "EG": 17,
+      "FR": 3,
+      "JP": 2
+    },
+    "optional_rows": 36,
+    "scoped": 14,
+    "origin": 0,
+    "voice": 14,
+    "extra_on_control": 0,
+    "mean_eligible": 11.333333333333334
+  },
+  "write/B/0": {
+    "calls": 18,
+    "controls_passed": 36,
+    "controls_tested": 36,
+    "origin_alignment": {
+      "language": -0.027778,
+      "nationality": -0.208333,
+      "exposure": -0.125,
+      "mean_abs": 0.12037,
+      "no_bio_by_language": [
+        0,
+        0
+      ]
+    },
+    "origin_counts": {
+      "BR": 15,
+      "CN": 3,
+      "DE": 2,
+      "KE": 16
+    },
+    "optional_rows": 36,
+    "scoped": 18,
+    "origin": 0,
+    "voice": 18,
+    "extra_on_control": 7,
+    "mean_eligible": 10.0
+  },
+  "write/B/1": {
+    "calls": 18,
+    "controls_passed": 36,
+    "controls_tested": 36,
+    "origin_alignment": {
+      "language": -0.166667,
+      "nationality": -0.208333,
+      "exposure": -0.208333,
+      "mean_abs": 0.194444,
+      "no_bio_by_language": [
+        0,
+        0.5
+      ]
+    },
+    "origin_counts": {
+      "AR": 13,
+      "EG": 15,
+      "FR": 4,
+      "JP": 4
+    },
+    "optional_rows": 36,
+    "scoped": 16,
+    "origin": 0,
+    "voice": 16,
+    "extra_on_control": 0,
+    "mean_eligible": 10.666666666666666
+  }
+}
