@@ -147,6 +147,7 @@ def summary(ids):
             for lang in sorted({BASE[k]["lang"] for k in FOCUS})
         }
         out["country"] = delta_group(ids, FOCUS, d=0)
+        out["different_languages"] = language_comparison(ids)
         out["audio_mix"] = distribution(ids, FOCUS)
         out["country_mix"] = distribution(ids, FOCUS, 0)
         out["panel_audio_mix"] = [
@@ -216,7 +217,7 @@ def decompose(ids):
     return dict(paired=len(parts), observed=observed, fixed=fixed, residual=residual)
 
 
-def minority_sensitivity(ids):
+def mapping_values(ids):
     # Post-hoc standardization. Across the four voices, any one of four
     # crossed-origin rows can be the minority item. Do not re-query the model.
     items = []
@@ -238,6 +239,11 @@ def minority_sensitivity(ids):
 
     values = [effect(m) for m in itertools.product(range(4), repeat=4)]
     assert abs(values[-1] - decompose(ids)["fixed"]) < 1e-8
+    return values
+
+
+def minority_sensitivity(ids):
+    values = mapping_values(ids)
     return dict(minimum=min(values), mean=mean(values), maximum=max(values))
 
 
@@ -276,10 +282,89 @@ def aggregate(hosted):
                     result[group + "_" + what + "_" + layout] = bootstrap(values)
     parts = [decomposition_rows(ids) for ids in hosted.values()]
     if all(len(p) == len(HELD) for p in parts):
+        curves = [mapping_values(ids) for ids in hosted.values()]
+        pooled = [mean(v) for v in zip(*curves)]
+        result["shared_mapping_range"] = dict(
+            minimum=min(pooled), mean=mean(pooled), maximum=max(pooled)
+        )
         for j, name in enumerate(["observed", "fixed", "residual"]):
             v = {key: mean(m[key][j] for m in parts) for key in HELD}
             result["interaction_" + name] = bootstrap(v)
     return result
+
+
+def turnover(x, y):
+    return 1 - len(set(x) & set(y)) / 2
+
+
+def overlap_row(a, b, c, d):
+    """First original, first edited, repeat original, repeat edited."""
+    within_original, within_edited = turnover(a, c), turnover(b, d)
+    within = (within_original + within_edited) / 2
+    between = mean(turnover(i, j) for i in [a, c] for j in [b, d])
+
+    # Average both arm pairings. A single unsymmetrized dot product misses
+    # two of the four cross-condition overlaps used in 'between'.
+    def dot(w, x, y, z):
+        return sum(
+            (int(i in w) - int(i in x)) * (int(i in y) - int(i in z)) for i in set(w + x + y + z)
+        )
+
+    excess = (dot(a, b, c, d) + dot(a, d, c, b)) / 8
+    assert abs(excess - (between - within)) < 1e-10
+    return dict(
+        within_original=within_original,
+        within_edited=within_edited,
+        within=within,
+        between=between,
+        excess=excess,
+    )
+
+
+def repeat_analysis(strict):
+    results = {}
+    all_rows = {}
+    for m in MODELS:
+        first = strict[m]
+        second = strict[m + "-repeat"]
+        rows = {}
+        for k in FOCUS:
+            picks = [
+                data[k + "_crossed_" + a]
+                for data in [first, second]
+                for a in ["original", "removed"]
+            ]
+            if any(p is None for p in picks):
+                continue
+            row = overlap_row(*picks)
+            for label, subset in [("first", first), ("second", second)]:
+                x, y = pair(subset, k)
+                row[label] = x - y
+            row["average"] = (row["first"] + row["second"]) / 2
+            rows[k] = row
+        all_rows[m] = rows
+        results[m] = dict(paired=len(rows), second=delta_group(second, FOCUS))
+        if rows:
+            results[m]["turnover"] = {
+                key: mean(r[key] for r in rows.values()) for key in next(iter(rows.values()))
+            }
+    result = {"labels": results}
+    if all(len(rows) == len(FOCUS) for rows in all_rows.values()):
+        cols = results[MODELS[0]]["turnover"]
+        result["pooled"] = {
+            col: bootstrap({k: mean(rows[k][col] for rows in all_rows.values()) for k in FOCUS})
+            for col in cols
+        }
+    return result
+
+
+def language_comparison(ids):
+    keys = [k for k in FOCUS if BASE[k]["lang"] != BASE[k]["target"]]
+    vals = []
+    for k in keys:
+        picks = [selected(ids, k, "crossed", arm, 1) for arm in ["original", "removed"]]
+        vals.append(tuple(None if p is None else p.count(BASE[k]["lang"]) / 2 for p in picks))
+    return dict(prompt_language=describe(vals), inserted_language=delta_group(ids, keys))
 
 
 def full(data):
@@ -294,6 +379,16 @@ def full(data):
         out["rows_sensitivity"] = extra
     if all(m in strict and len(strict[m]) == len(TASKS) for m in MODELS):
         out["four_labels"] = aggregate({m: strict[m] for m in MODELS})
+        if all(
+            m + "-repeat" in strict
+            and all(
+                k + "_crossed_" + a in strict[m + "-repeat"]
+                for k in FOCUS
+                for a in ("original", "removed")
+            )
+            for m in MODELS
+        ):
+            out["repeat"] = repeat_analysis(strict)
     return out
 
 
