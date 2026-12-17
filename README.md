@@ -4,7 +4,7 @@
 
 [Paper PDF](replay/paper/where-the-language-filter-enters.pdf) · [One row per comparison](replay/primary.csv) · [Offline verification](replay/README.md) · [中文结果](replay/FINDINGS.zh.md)
 
-Across 28 requests and four hosted labels, deleting the writer-supplied original-audio phrase changed the number of matching selections from 224/224 to 46/224. Following an explicit phrase can be appropriate. The paper separates this wording effect from the role of the catalog and tests two local checkpoints for compliance. The main run is complete. Supplementary coverage was 153/224 repeats and 84/112 translations after connection failures. We report bounds for missing outcomes.
+Across 28 requests and four hosted labels, deleting the writer-supplied original-audio phrase changed the number of matching selections from 224/224 to 46/224. Following an explicit phrase can be appropriate. The paper separates this wording effect from the role of the catalog and tests two local checkpoints for compliance. The complete follow-ups include 224 identical-prompt repeats and 112 within-panel translations.
 
 ## Source benchmark
 

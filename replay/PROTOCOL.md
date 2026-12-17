@@ -37,3 +37,7 @@ Added after seeing 133 of 200 edited selections in the prompt language on the 25
 ### Matched stress analysis after collection
 
 One hosted answer to rotate-103A-1 in the aligned, edited condition transcribed both exact catalog rows on a single line. This violates the strict two-ID format and fails the two-line sensitivity parser. Retain it verbatim. The planned strict estimates remain available by label with paired counts and bounds. For a comparison across all labels and layouts, restrict all three layouts and the frozen-ID calculation to the same eight complete questions. Also give bounds on the nine-question interaction by allowing either extreme for the invalid country share. As an additional sensitivity only, split that six-token response into two triplets and require each ID, origin and audio code to agree exactly with the table. Report the nine-question result separately. No response was re-sampled for format or content.
+
+### Completion record
+
+The first public working paper (7cc04da) contained the full primary run but only 153 of 224 requested repeat answers and 84 of 112 translations. We published that snapshot with worst-case bounds while the network was unstable. The follow-up release fills missing responses and preserves all answers from the earlier snapshot. It uses the same prompts, catalogs and strict scoring rule. Repeat and translation draws were scheduled concurrently with some catalog tests. The two auxiliary client interfaces and the homogeneous hosted family remain limitations.

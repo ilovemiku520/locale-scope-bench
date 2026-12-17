@@ -1,203 +1,203 @@
 {
   "all": {
-    "first_on_repeat": 0.78125,
+    "first_on_repeat": 0.7946428571428571,
     "n": 112,
     "repeat": {
       "bounds": [
-        0.22321428571428573,
-        0.8571428571428571
+        0.7678571428571429,
+        0.7678571428571429
       ],
-      "estimate": 0.7395833333333334,
+      "estimate": 0.7678571428571429,
       "n": 112,
-      "paired": 48
+      "paired": 112
     },
-    "repeat_answers": 153,
-    "translated_answers": 84,
+    "repeat_answers": 224,
+    "translated_answers": 112,
     "translation": {
       "bounds": [
-        0.3638392857142857,
-        0.6138392857142857
+        0.5691964285714286,
+        0.5691964285714286
       ],
-      "estimate": 0.5625,
+      "estimate": 0.5691964285714286,
       "n": 112,
-      "paired": 84
+      "paired": 112
     },
     "translation_vs_repeat": {
       "bounds": [
-        0.044642857142857144,
-        0.7142857142857143
+        0.5602678571428571,
+        0.5602678571428571
       ],
-      "estimate": 0.5625,
+      "estimate": 0.5602678571428571,
       "n": 112,
-      "paired": 52
+      "paired": 112
     },
     "turnover": {
-      "between": 0.8385416666666666,
-      "excess": 0.5677083333333334,
-      "within": 0.2708333333333333,
-      "within_edited": 0.3645833333333333,
-      "within_original": 0.17708333333333334
+      "between": 0.8493303571428571,
+      "excess": 0.5747767857142857,
+      "within": 0.27455357142857145,
+      "within_edited": 0.36607142857142855,
+      "within_original": 0.18303571428571427
     }
   },
   "models": {
     "gpt-5.6-luna": {
-      "first_on_repeat": 0.75,
+      "first_on_repeat": 0.7857142857142857,
       "n": 28,
       "repeat": {
         "bounds": [
-          0.23214285714285715,
-          0.8035714285714286
+          0.7857142857142857,
+          0.7857142857142857
         ],
-        "estimate": 0.6875,
+        "estimate": 0.7857142857142857,
         "n": 28,
-        "paired": 16
+        "paired": 28
       },
-      "repeat_answers": 40,
-      "translated_answers": 20,
+      "repeat_answers": 56,
+      "translated_answers": 28,
       "translation": {
         "bounds": [
-          0.20535714285714285,
-          0.49107142857142855
+          0.4017857142857143,
+          0.4017857142857143
         ],
-        "estimate": 0.3875,
+        "estimate": 0.4017857142857143,
         "n": 28,
-        "paired": 20
+        "paired": 28
       },
       "translation_vs_repeat": {
         "bounds": [
-          -0.05357142857142857,
-          0.5892857142857143
+          0.36607142857142855,
+          0.36607142857142855
         ],
-        "estimate": 0.3333333333333333,
+        "estimate": 0.36607142857142855,
         "n": 28,
-        "paired": 12
+        "paired": 28
       },
       "turnover": {
-        "between": 0.875,
-        "excess": 0.453125,
-        "within": 0.421875,
-        "within_edited": 0.46875,
-        "within_original": 0.375
+        "between": 0.90625,
+        "excess": 0.5133928571428571,
+        "within": 0.39285714285714285,
+        "within_edited": 0.42857142857142855,
+        "within_original": 0.35714285714285715
       }
     },
     "gpt-6.1-terra": {
-      "first_on_repeat": 1.0,
+      "first_on_repeat": 0.8035714285714286,
       "n": 28,
       "repeat": {
         "bounds": [
-          0.125,
-          0.9107142857142857
-        ],
-        "estimate": 0.9375,
-        "n": 28,
-        "paired": 8
-      },
-      "repeat_answers": 34,
-      "translated_answers": 24,
-      "translation": {
-        "bounds": [
-          0.1875,
-          0.33035714285714285
-        ],
-        "estimate": 0.3229166666666667,
-        "n": 28,
-        "paired": 24
-      },
-      "translation_vs_repeat": {
-        "bounds": [
-          -0.0625,
-          0.6160714285714286
-        ],
-        "estimate": 0.4230769230769231,
-        "n": 28,
-        "paired": 13
-      },
-      "turnover": {
-        "between": 1.0,
-        "excess": 0.875,
-        "within": 0.125,
-        "within_edited": 0.25,
-        "within_original": 0.0
-      }
-    },
-    "gpt-6.2-sol": {
-      "first_on_repeat": 0.75,
-      "n": 28,
-      "repeat": {
-        "bounds": [
-          0.25,
-          0.8928571428571429
+          0.75,
+          0.75
         ],
         "estimate": 0.75,
         "n": 28,
-        "paired": 10
+        "paired": 28
       },
-      "repeat_answers": 38,
-      "translated_answers": 16,
+      "repeat_answers": 56,
+      "translated_answers": 28,
       "translation": {
         "bounds": [
-          0.5178571428571429,
-          0.9464285714285714
+          0.30357142857142855,
+          0.30357142857142855
         ],
-        "estimate": 0.921875,
+        "estimate": 0.30357142857142855,
         "n": 28,
-        "paired": 16
+        "paired": 28
       },
       "translation_vs_repeat": {
         "bounds": [
-          0.008928571428571428,
-          0.9375
+          0.38392857142857145,
+          0.38392857142857145
         ],
-        "estimate": 0.875,
+        "estimate": 0.38392857142857145,
         "n": 28,
-        "paired": 10
+        "paired": 28
       },
       "turnover": {
-        "between": 0.8,
-        "excess": 0.625,
-        "within": 0.175,
-        "within_edited": 0.2,
-        "within_original": 0.15
+        "between": 0.8482142857142857,
+        "excess": 0.5982142857142857,
+        "within": 0.25,
+        "within_edited": 0.35714285714285715,
+        "within_original": 0.14285714285714285
       }
     },
-    "gpt-6.3-astra": {
-      "first_on_repeat": 0.7142857142857143,
+    "gpt-6.2-sol": {
+      "first_on_repeat": 0.8571428571428571,
       "n": 28,
       "repeat": {
         "bounds": [
-          0.2857142857142857,
+          0.8214285714285714,
           0.8214285714285714
         ],
-        "estimate": 0.6785714285714286,
+        "estimate": 0.8214285714285714,
         "n": 28,
-        "paired": 14
+        "paired": 28
       },
-      "repeat_answers": 41,
-      "translated_answers": 24,
+      "repeat_answers": 56,
+      "translated_answers": 28,
       "translation": {
         "bounds": [
-          0.5446428571428571,
-          0.6875
+          0.9285714285714286,
+          0.9285714285714286
         ],
-        "estimate": 0.7083333333333334,
+        "estimate": 0.9285714285714286,
         "n": 28,
-        "paired": 24
+        "paired": 28
       },
       "translation_vs_repeat": {
         "bounds": [
-          0.2857142857142857,
-          0.7142857142857143
+          0.9017857142857143,
+          0.9017857142857143
         ],
-        "estimate": 0.6470588235294118,
+        "estimate": 0.9017857142857143,
         "n": 28,
-        "paired": 17
+        "paired": 28
       },
       "turnover": {
-        "between": 0.7321428571428571,
-        "excess": 0.48214285714285715,
+        "between": 0.8705357142857143,
+        "excess": 0.6651785714285714,
+        "within": 0.20535714285714285,
+        "within_edited": 0.23214285714285715,
+        "within_original": 0.17857142857142858
+      }
+    },
+    "gpt-6.3-astra": {
+      "first_on_repeat": 0.7321428571428571,
+      "n": 28,
+      "repeat": {
+        "bounds": [
+          0.7142857142857143,
+          0.7142857142857143
+        ],
+        "estimate": 0.7142857142857143,
+        "n": 28,
+        "paired": 28
+      },
+      "repeat_answers": 56,
+      "translated_answers": 28,
+      "translation": {
+        "bounds": [
+          0.6428571428571429,
+          0.6428571428571429
+        ],
+        "estimate": 0.6428571428571429,
+        "n": 28,
+        "paired": 28
+      },
+      "translation_vs_repeat": {
+        "bounds": [
+          0.5892857142857143,
+          0.5892857142857143
+        ],
+        "estimate": 0.5892857142857143,
+        "n": 28,
+        "paired": 28
+      },
+      "turnover": {
+        "between": 0.7723214285714286,
+        "excess": 0.5223214285714286,
         "within": 0.25,
-        "within_edited": 0.42857142857142855,
-        "within_original": 0.07142857142857142
+        "within_edited": 0.44642857142857145,
+        "within_original": 0.05357142857142857
       }
     }
   }

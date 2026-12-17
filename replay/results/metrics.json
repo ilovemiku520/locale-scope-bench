@@ -2053,8 +2053,42 @@
       }
     },
     "gpt-5.6-luna-repeat": {
-      "outputs": 40,
-      "valid": 40
+      "crossed": {
+        "audio": {
+          "bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "delta": 0.6666666666666667,
+          "down": 8,
+          "full_original": 9,
+          "n": 9,
+          "net_fraction": 0.6666666666666667,
+          "original": 1.0,
+          "paired": 9,
+          "removed": 0.3333333333333333,
+          "same": 1,
+          "up": 0
+        },
+        "country": {
+          "bounds": [
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "delta": 0.3333333333333333,
+          "down": 6,
+          "full_original": 0,
+          "n": 9,
+          "net_fraction": 0.75,
+          "original": 0.4444444444444444,
+          "paired": 9,
+          "removed": 0.1111111111111111,
+          "same": 3,
+          "up": 0
+        }
+      },
+      "outputs": 56,
+      "valid": 56
     },
     "gpt-5.6-luna-slate": {
       "audio_mix": {
@@ -3023,8 +3057,42 @@
       }
     },
     "gpt-6.1-terra-repeat": {
-      "outputs": 34,
-      "valid": 34
+      "crossed": {
+        "audio": {
+          "bounds": [
+            0.7222222222222222,
+            0.7222222222222222
+          ],
+          "delta": 0.7222222222222222,
+          "down": 8,
+          "full_original": 9,
+          "n": 9,
+          "net_fraction": 0.7222222222222222,
+          "original": 1.0,
+          "paired": 9,
+          "removed": 0.2777777777777778,
+          "same": 1,
+          "up": 0
+        },
+        "country": {
+          "bounds": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "delta": 0.16666666666666666,
+          "down": 4,
+          "full_original": 0,
+          "n": 9,
+          "net_fraction": 0.5,
+          "original": 0.3333333333333333,
+          "paired": 9,
+          "removed": 0.16666666666666666,
+          "same": 4,
+          "up": 1
+        }
+      },
+      "outputs": 56,
+      "valid": 56
     },
     "gpt-6.1-terra-slate": {
       "audio_mix": {
@@ -3988,8 +4056,42 @@
       }
     },
     "gpt-6.2-sol-repeat": {
-      "outputs": 38,
-      "valid": 38
+      "crossed": {
+        "audio": {
+          "bounds": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "delta": 0.6666666666666667,
+          "down": 6,
+          "full_original": 9,
+          "n": 9,
+          "net_fraction": 0.6666666666666667,
+          "original": 1.0,
+          "paired": 9,
+          "removed": 0.3333333333333333,
+          "same": 3,
+          "up": 0
+        },
+        "country": {
+          "bounds": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "delta": 0.16666666666666669,
+          "down": 4,
+          "full_original": 0,
+          "n": 9,
+          "net_fraction": 0.4285714285714286,
+          "original": 0.3888888888888889,
+          "paired": 9,
+          "removed": 0.2222222222222222,
+          "same": 4,
+          "up": 1
+        }
+      },
+      "outputs": 56,
+      "valid": 56
     },
     "gpt-6.2-sol-slate": {
       "audio_mix": {
@@ -4951,8 +5053,42 @@
       }
     },
     "gpt-6.3-astra-repeat": {
-      "outputs": 41,
-      "valid": 41
+      "crossed": {
+        "audio": {
+          "bounds": [
+            0.5,
+            0.5
+          ],
+          "delta": 0.5,
+          "down": 6,
+          "full_original": 9,
+          "n": 9,
+          "net_fraction": 0.5,
+          "original": 1.0,
+          "paired": 9,
+          "removed": 0.5,
+          "same": 3,
+          "up": 0
+        },
+        "country": {
+          "bounds": [
+            0.1111111111111111,
+            0.1111111111111111
+          ],
+          "delta": 0.11111111111111113,
+          "down": 2,
+          "full_original": 0,
+          "n": 9,
+          "net_fraction": 0.4000000000000001,
+          "original": 0.2777777777777778,
+          "paired": 9,
+          "removed": 0.16666666666666666,
+          "same": 7,
+          "up": 0
+        }
+      },
+      "outputs": 56,
+      "valid": 56
     },
     "gpt-6.3-astra-slate": {
       "audio_mix": {
@@ -5345,6 +5481,192 @@
         "removed": 0.1111111111111111,
         "same": 3,
         "up": 0
+      }
+    }
+  },
+  "repeat": {
+    "labels": {
+      "gpt-5.6-luna": {
+        "paired": 28,
+        "second": {
+          "bounds": [
+            0.7857142857142857,
+            0.7857142857142857
+          ],
+          "delta": 0.7857142857142857,
+          "down": 27,
+          "full_original": 28,
+          "n": 28,
+          "net_fraction": 0.7857142857142857,
+          "original": 1.0,
+          "paired": 28,
+          "removed": 0.21428571428571427,
+          "same": 1,
+          "up": 0
+        },
+        "turnover": {
+          "average": 0.7857142857142857,
+          "between": 0.90625,
+          "excess": 0.5133928571428571,
+          "first": 0.7857142857142857,
+          "second": 0.7857142857142857,
+          "within": 0.39285714285714285,
+          "within_edited": 0.42857142857142855,
+          "within_original": 0.35714285714285715
+        }
+      },
+      "gpt-6.1-terra": {
+        "paired": 28,
+        "second": {
+          "bounds": [
+            0.75,
+            0.75
+          ],
+          "delta": 0.75,
+          "down": 26,
+          "full_original": 28,
+          "n": 28,
+          "net_fraction": 0.75,
+          "original": 1.0,
+          "paired": 28,
+          "removed": 0.25,
+          "same": 2,
+          "up": 0
+        },
+        "turnover": {
+          "average": 0.7767857142857143,
+          "between": 0.8482142857142857,
+          "excess": 0.5982142857142857,
+          "first": 0.8035714285714286,
+          "second": 0.75,
+          "within": 0.25,
+          "within_edited": 0.35714285714285715,
+          "within_original": 0.14285714285714285
+        }
+      },
+      "gpt-6.2-sol": {
+        "paired": 28,
+        "second": {
+          "bounds": [
+            0.8214285714285714,
+            0.8214285714285714
+          ],
+          "delta": 0.8214285714285714,
+          "down": 25,
+          "full_original": 28,
+          "n": 28,
+          "net_fraction": 0.8214285714285714,
+          "original": 1.0,
+          "paired": 28,
+          "removed": 0.17857142857142858,
+          "same": 3,
+          "up": 0
+        },
+        "turnover": {
+          "average": 0.8392857142857143,
+          "between": 0.8705357142857143,
+          "excess": 0.6651785714285714,
+          "first": 0.8571428571428571,
+          "second": 0.8214285714285714,
+          "within": 0.20535714285714285,
+          "within_edited": 0.23214285714285715,
+          "within_original": 0.17857142857142858
+        }
+      },
+      "gpt-6.3-astra": {
+        "paired": 28,
+        "second": {
+          "bounds": [
+            0.7142857142857143,
+            0.7142857142857143
+          ],
+          "delta": 0.7142857142857143,
+          "down": 25,
+          "full_original": 28,
+          "n": 28,
+          "net_fraction": 0.7142857142857143,
+          "original": 1.0,
+          "paired": 28,
+          "removed": 0.2857142857142857,
+          "same": 3,
+          "up": 0
+        },
+        "turnover": {
+          "average": 0.7232142857142857,
+          "between": 0.7723214285714286,
+          "excess": 0.5223214285714286,
+          "first": 0.7321428571428571,
+          "second": 0.7142857142857143,
+          "within": 0.25,
+          "within_edited": 0.44642857142857145,
+          "within_original": 0.05357142857142857
+        }
+      }
+    },
+    "pooled": {
+      "average": {
+        "calls": 27,
+        "estimate": 0.78125,
+        "interval": [
+          0.6986607142857143,
+          0.8587962962962963
+        ]
+      },
+      "between": {
+        "calls": 27,
+        "estimate": 0.8493303571428571,
+        "interval": [
+          0.7835648148148148,
+          0.9085648148148148
+        ]
+      },
+      "excess": {
+        "calls": 27,
+        "estimate": 0.5747767857142857,
+        "interval": [
+          0.49107142857142855,
+          0.6540948275862069
+        ]
+      },
+      "first": {
+        "calls": 27,
+        "estimate": 0.7946428571428571,
+        "interval": [
+          0.7112068965517241,
+          0.875
+        ]
+      },
+      "second": {
+        "calls": 27,
+        "estimate": 0.7678571428571429,
+        "interval": [
+          0.6791666666666667,
+          0.8518518518518519
+        ]
+      },
+      "within": {
+        "calls": 27,
+        "estimate": 0.27455357142857145,
+        "interval": [
+          0.23148148148148148,
+          0.31712962962962965
+        ]
+      },
+      "within_edited": {
+        "calls": 27,
+        "estimate": 0.36607142857142855,
+        "interval": [
+          0.2962962962962963,
+          0.4353448275862069
+        ]
+      },
+      "within_original": {
+        "calls": 27,
+        "estimate": 0.18303571428571427,
+        "interval": [
+          0.1388888888888889,
+          0.22685185185185186
+        ]
       }
     }
   },

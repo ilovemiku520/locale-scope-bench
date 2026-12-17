@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from unittest import TestCase
 
-from . import coverage_bounds
+from . import language
 from . import score as s
 from .design import MODELS
 
@@ -15,15 +15,14 @@ class RecordedStudy(TestCase):
         cls.base = s.ROOT / "results"
         cls.data = s.load(sorted(cls.base.glob("*.jsonl")))
         cls.scores = json.loads((cls.base / "metrics.json").read_text("utf8"))
-        cls.languages = json.loads((s.ROOT / "language/coverage.json").read_text("utf8"))
+        cls.languages = json.loads((s.ROOT / "language/metrics.json").read_text("utf8"))
 
     def test_counts_and_digests(self):
-        c = self.languages["all"]
-        self.assertEqual(sum(map(len, self.data.values())), 1346 + c["repeat_answers"])
-        self.assertEqual(sum(len(d) == 142 for d in self.data.values()), 7)
+        self.assertEqual(Counter(map(len, self.data.values())), {142: 7, 56: 4, 88: 4})
+        self.assertEqual(sum(map(len, self.data.values())), 1570)
         for m in MODELS:
             self.assertEqual(set(self.data[m]), set(s.TASKS))
-            self.assertLessEqual(
+            self.assertEqual(
                 set(self.data[m + "-repeat"]),
                 {
                     k
@@ -36,13 +35,12 @@ class RecordedStudy(TestCase):
                 {k for k, t in s.TASKS.items() if t["layout"] == "crossed"},
             )
         self.assertEqual(
-            len((s.ROOT / "language/answers.jsonl").read_text("utf8").splitlines()),
-            c["translated_answers"],
+            len((s.ROOT / "language/answers.jsonl").read_text("utf8").splitlines()), 112
         )
 
     def test_scores(self):
         self.assertEqual(self.scores, s.full(self.data))
-        self.assertEqual(self.languages, coverage_bounds.compute())
+        self.assertEqual(self.languages, language.compute())
 
     def test_check_primary_from_catalog_text(self):
         counts = Counter()
@@ -68,11 +66,12 @@ class RecordedStudy(TestCase):
         self.assertEqual(counts, dict(original=224, removed=46, asked=133, inserted=30))
 
     def test_repeat_and_mapping(self):
-        g = self.languages["all"]["turnover"]
-        self.assertAlmostEqual(g["between"] - g["within"], g["excess"])
+        g = self.scores["repeat"]["pooled"]
         self.assertAlmostEqual(
-            self.scores["four_labels"]["primary_audio_crossed"]["estimate"], 178 / 224
+            g["between"]["estimate"] - g["within"]["estimate"], g["excess"]["estimate"]
         )
+        h = self.scores["four_labels"]
+        self.assertAlmostEqual(h["primary_audio_crossed"]["estimate"], g["first"]["estimate"])
         u = self.scores["matched_layout"]
         self.assertEqual(u["omitted"], ["rotate-103A-1"])
         self.assertEqual(len(u["keys"]), 8)
@@ -92,15 +91,14 @@ class RecordedStudy(TestCase):
                 v["audio_mix"]["total_variation_all"],
                 sum(t["total_variation_all"] for t in v["panel_audio_mix"]) / 2,
             )
-        for v in list(self.languages["models"].values()) + [self.languages["all"]]:
-            t = v["translation"]
-            self.assertAlmostEqual(
-                t["bounds"][1] - t["bounds"][0], (t["n"] - t["paired"]) / t["n"]
-            )
-            r = v["repeat"]
-            self.assertAlmostEqual(
-                r["bounds"][1] - r["bounds"][0], (2 * r["n"] - v["repeat_answers"]) / r["n"]
-            )
+        for v in self.languages.values():
+            for r in v["models"].values():
+                x = r["means"]
+                self.assertEqual(r["paired"], 28)
+                self.assertAlmostEqual(
+                    x["switch"],
+                    (x["own_before"] + x["own_after"] - x["other_before"] - x["other_after"]) / 2,
+                )
 
     def test_table(self):
         import csv
@@ -113,3 +111,22 @@ class RecordedStudy(TestCase):
         self.assertEqual(rows, [{k: str(v) for k, v in r.items()} for r in table.records()])
         self.assertEqual(sum(int(r["original_matches"]) for r in rows), 224)
         self.assertEqual(sum(int(r["edited_matches"]) for r in rows), 46)
+
+    def test_coverage(self):
+        from . import coverage_bounds
+
+        c = coverage_bounds.compute()
+        self.assertEqual(c, json.loads((s.ROOT / "language/coverage.json").read_text("utf8")))
+        self.assertEqual(c["all"]["repeat_answers"], 224)
+        self.assertEqual(c["all"]["translated_answers"], 112)
+        for k in ("translation", "repeat", "translation_vs_repeat"):
+            x = c["all"][k]
+            self.assertEqual(x["paired"], 112)
+            self.assertEqual(x["bounds"], [x["estimate"]] * 2)
+        self.assertAlmostEqual(
+            c["all"]["translation"]["estimate"],
+            self.languages["first"]["pooled"]["switch"]["estimate"],
+        )
+        self.assertAlmostEqual(
+            c["all"]["repeat"]["estimate"], self.scores["repeat"]["pooled"]["second"]["estimate"]
+        )
