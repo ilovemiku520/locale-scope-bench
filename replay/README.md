@@ -4,6 +4,50 @@
 
 The source is [the first release](https://github.com/ilovemiku520/locale-scope-bench/tree/ef56a415b9c05886e2219e5716e72cbcd692ee15). All 44 optional rows with language fields in the baseline writer and topic-rotation batches are included. The primary analysis uses the 28 direct original-audio requests. The other questions are retained in three separate sensitivity groups.
 
+## Recompute the public study
+
+Read the [working paper](paper/where-the-language-filter-enters.pdf), [Chinese analysis](FINDINGS.zh.md), [method amendments](PROTOCOL.md) and [source bibliography](paper/references.bib). The [case-level table](primary.csv) can be regenerated with `python replay/table.py output.csv`. The two scoring commands below reproduce the [main results](results/metrics.json) and [translation contrasts](language/coverage.json). The test suite checks numeric equality of both artifacts, the source lineage, and the reported main counts directly from the catalog text. Use Python 3.10 or later from the repository root.
+
+~~~sh
+python -m unittest -v
+python replay/score.py replay/results/hosted-core.jsonl replay/results/hosted-layouts.jsonl replay/results/repeats.jsonl replay/results/local.jsonl replay/results/local-format.jsonl replay/results/small-format.jsonl replay/results/slates.jsonl
+python replay/coverage_bounds.py
+~~~
+
+| Answer records | Rows | Unit |
+|---|---:|---|
+| [Hosted core](results/hosted-core.jsonl) | 352 | 4 labels × 44 pairs × 2 variants |
+| [Catalog layouts](results/hosted-layouts.jsonl) | 216 | 4 labels × 9 pairs × 2 variants × 3 other layouts |
+| [Repeat](results/repeats.jsonl) | 153 / 224 | 4 labels × 28 pairs × 2 variants |
+| [Translations](language/answers.jsonl) | 84 / 112 | 4 labels × 28 translated open prompts |
+| [Qwen](results/local.jsonl), [Qwen with grammar](results/local-format.jsonl), [SmolLM2 with grammar](results/small-format.jsonl) | 426 | 3 decoding configurations × 142 single-prompt evaluations |
+| [Lists](results/slates.jsonl) | 352 | 8 contexts with 44 answers each |
+
+The 1,583 rows comprise 805 isolated hosted responses, 426 local evaluations and 352 list answers. They reuse cases and systems. The answer count is not an independent sample size. The upstream 304 calls are separate. Responses contain IDs or short unparsed outputs, a model label, a case key and a SHA-256 digest of the UTF-8 task text. In the list files, the digest covers the component prompt only. For list contexts, numbered answers were converted to two-ID strings. No personal conversations, account configuration files, weights or client logs are included.
+
+All hosted labels used Codex CLI 0.177.4 in isolated calls, with the options in [the adapter](codex_adapter.py). The scheduler shuffled model and case combinations within each stage. Some stages overlapped during connection failures and recovery. Retries filled missing keys only. Each independent response was retained regardless of how it scored. The CLI-reported labels may share infrastructure or training. We do not know hidden backend versions or sampling seeds.
+
+SmolLM2-135M-Instruct Q4_K_M had SHA-256 ed5fa30c487b282ec156c29062f1222e5c20875a944ac98289dbd242e947f747. Both local checkpoints were evaluated through llama.cpp chat completions in one CPU slot under the settings below. The constrained runs restrict syntax, keeping every pair of different IDs possible. The scope of these small-model tests is instruction adherence. The raw Qwen output budget can truncate an answer that attempts to repeat the catalog.
+
+The list diagnostic used two separate assistant contexts for each of the four hosted labels. Recreate the lists with `python replay/slate.py local/slates`. The instruction was to answer each request independently in sequence, produce lines in the format `01 X Y`, access only the list and answer files, use no outside information or selection script and avoid coordination across items. Each context saw one version of each request and 22 examples per arm. The lists change the client interface as well as context. Their answers never replace isolated responses.
+
+### Missing answers and matched rows
+
+The core and catalog runs are complete. One six-token response in the catalog stress test failed the two-ID rule. The code reports full-set bounds, an eight-case comparison and a separate strict transcription check as described in the protocol. The two supplementary online runs were affected by TLS interruptions. In the per-case CSV, missing means no response and invalid means a response outside the grammar. Only received answers enter JSONL. Each observed label and case has equal weight in the complete-pair estimates. The translation bounds hold the observed half of each comparison fixed and vary the other half within [−0.5,+0.5]. For the audio gap the corresponding missing share varies within [0,1]. No assumption of random missingness is required. The full translation scorer in language.py and contrast.py expects complete data. Use coverage_bounds.py on this snapshot.
+
+### Repeat and language comparisons for another model
+
+Use distinct output files for all three steps. Replace NAME and the adapter as appropriate. The first command below runs only the 88 core prompts. The optional `all` scope adds catalog and ordering tests to that first step. Replication and translation are separate stages to prevent accidental duplicate billing.
+
+~~~sh
+python replay/run.py --model NAME --stage core --output base.jsonl -- python adapter.py
+python replay/run.py --model NAME-repeat --stage repeat --output repeat.jsonl -- python adapter.py
+python replay/run.py --model NAME --stage translate --output translated.jsonl -- python adapter.py
+python replay/contrast.py base.jsonl repeat.jsonl translated.jsonl
+~~~
+
+The [translation manifest](language/prompts.jsonl) fixes both wordings via the reference ID. Comparing the translation with each pass reuses the translated output. The two contrasts are dependent. To estimate item turnover we ignore within-pair ordering, average the four cross-wording comparisons, and subtract the mean of the two same-wording comparisons. The paper explains why this can estimate a difference between item inclusion probabilities under independent draws. It is a separate quantity from the audio-match gap.
+
 ## Inspect the intervention
 
 Run from the root of the repository with Python 3.10 or later. The first command prints the edited prose. The second rebuilds the committed files in another directory. The tests check deletion, paired prompts, marginals, identifier mapping, bounds and the artifact scores.

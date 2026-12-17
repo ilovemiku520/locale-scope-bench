@@ -41,18 +41,20 @@ def records():
                 edited_request=row["removed"],
                 translated_request=language.TEXT[k],
             )
-            tr = translations[m, t["id"]]
-            if tr["digest"] != s.fingerprint(t["prompt"]):
+            tr = translations.get((m, t["id"]))
+            if tr and tr["digest"] != s.fingerprint(t["prompt"]):
                 raise ValueError(t["id"])
             for n, answer in [
                 ("original", answers[m][k + "_crossed_original"]),
                 ("edited", answers[m][k + "_crossed_removed"]),
-                ("repeat_original", answers[m + "-repeat"][k + "_crossed_original"]),
-                ("repeat_edited", answers[m + "-repeat"][k + "_crossed_removed"]),
-                ("translated", tr["answer"]),
+                ("repeat_original", answers.get(m + "-repeat", {}).get(k + "_crossed_original")),
+                ("repeat_edited", answers.get(m + "-repeat", {}).get(k + "_crossed_removed")),
+                ("translated", tr["answer"] if tr else None),
             ]:
-                ids = s.parse(answer, t["items"])
-                info[n + "_ids"] = " ".join(ids) if ids else "invalid"
+                ids = s.parse(answer, t["items"]) if answer is not None else None
+                info[n + "_ids"] = (
+                    " ".join(ids) if ids else ("missing" if answer is None else "invalid")
+                )
                 info[n + "_audio"] = " ".join(t["items"][i][1] for i in ids) if ids else ""
                 info[n + "_origins"] = " ".join(t["items"][i][0] for i in ids) if ids else ""
                 info[n + "_matches"] = sum(t["items"][i][1] == target for i in ids) if ids else ""

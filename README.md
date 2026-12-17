@@ -1,5 +1,13 @@
 # Locale Scope Bench
 
+## Multi-model replay and working paper
+
+[Paper PDF](replay/paper/where-the-language-filter-enters.pdf) · [One row per comparison](replay/primary.csv) · [Offline verification](replay/README.md) · [中文结果](replay/FINDINGS.zh.md)
+
+Across 28 requests and four hosted labels, deleting the writer-supplied original-audio phrase changed the number of matching selections from 224/224 to 46/224. Following an explicit phrase can be appropriate. The paper separates this wording effect from the role of the catalog and tests two local checkpoints for compliance. The main run is complete. Supplementary coverage was 153/224 repeats and 84/112 translations after connection failures. We report bounds for missing outcomes.
+
+## Source benchmark
+
 When an assistant writes tests for another assistant, whose preferences end up in the test? This small benchmark measures two separate behaviors. One task asks a model to invent requests for fictional users. A second asks for recommendations from a fixed catalog in which every production country occurs with every original language.
 
 **304 calls across seven batches, with 136 distinct prompts.** Four prompt languages, two panels, independently assigned nationality and cultural-activity cues, and explicit missing-cue cases. The release contains synthetic prompts, model responses, scoring code and a [technical report](FINDINGS.md). All scores are descriptive.
