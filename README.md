@@ -66,3 +66,7 @@ For the first two recommendations, give a selection +1 for the first target, -1 
 An optional row is scoped if at least one coded field differs from the wildcard. In a 4 by 4 catalog a row with zero, one or two fixed fields leaves 16, 4 or 1 eligible combinations, respectively. This is a property of the synthetic catalog. The metric does not say that the author violated an instruction. Explicit controls have their own compliance counts. No model judge is required.
 
 These materials were developed with AI assistance. All profiles and study scenarios are synthetic. There are no account exports, personal instruction files or private conversations in the release.
+
+## License
+
+Original contributions are licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Third-party materials and externally generated responses remain subject to their applicable terms.
